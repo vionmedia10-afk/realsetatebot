@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Obsidian Towers — Redefine Elevation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #7A6330;
+    --black: #0A0A0A;
+    --black-soft: #111111;
+    --black-mid: #1A1A1A;
+    --black-panel: #141414;
+    --white: #F5F0E8;
+    --white-dim: rgba(245,240,232,0.6);
+    --white-ghost: rgba(245,240,232,0.08);
+    --gold-gradient: linear-gradient(135deg, #C9A84C 0%, #E8C96A 50%, #C9A84C 100%);
+    --glass-bg: rgba(20,20,20,0.6);
+    --glass-border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  /* SELECTION */
+  ::selection { background: var(--gold); color: var(--black); }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 5%;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    padding: 1rem 5%;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); font-weight: 300; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.55rem 1.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 0 8%;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      linear-gradient(180deg, #0A0A0A 0%, #0D0D0D 100%);
+  }
+
+  /* Geometric tower silhouettes */
+  .hero-towers {
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 55%; height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .tower {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.03) 100%);
+    border-left: 1px solid rgba(201,168,76,0.15);
+    border-right: 1px solid rgba(201,168,76,0.1);
+    border-top: 1px solid rgba(201,168,76,0.25);
+  }
+  .tower-1 { right: 30%; width: 18%; height: 88%; }
+  .tower-2 { right: 12%; width: 16%; height: 72%; }
+  .tower-3 { right: 50%; width: 14%; height: 62%; }
+
+  .tower-windows {
+    position: absolute; inset: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+  .window {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.12);
+    aspect-ratio: 1/1.4;
+    animation: flicker 4s infinite;
+  }
+  .window:nth-child(odd) { animation-delay: 0.5s; }
+  .window:nth-child(3n) { animation-delay: 1.2s; }
+  @keyframes flicker {
+    0%, 90%, 100% { opacity: 1; }
+    92% { opacity: 0.3; }
+    95% { opacity: 1; }
+    97% { opacity: 0.6; }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 580px; }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 0.82rem;
+    line-height: 2;
+    color: var(--white-dim);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s 0.75s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s 0.95s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold-gradient);
+    color: var(--black);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(245,240,232,0.25);
+    padding: 0.9rem 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem; left: 8%;
+    display: flex; gap: 3rem;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.9s 1.3s forwards;
+  }
+  .stat-item { text-align: left; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  .hero-line {
+    position: absolute;
+    left: 8%; bottom: 0;
+    width: 1px; height: 3rem;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    z-index: 2;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 8rem 8%; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+  .section-tag::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    width: 1.2rem; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-subtitle {
+    font-size: 0.8rem;
+    color: var(--white-dim);
+    line-height: 2;
+    max-width: 500px;
+    margin-bottom: 4rem;
+  }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent);
+    margin: 0;
+  }
+
+  /* ─── AMENITIES ─── */
+  #amenities { background: var(--black-soft); }
+
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--gold-dim);
+    border: 1.5px solid var(--gold-dim);
+  }
+
+  .amenity-card {
+    background: var(--black-panel);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+  .amenity-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold-gradient);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+  .amenity-card:hover::before { transform: scaleX(1); }
+  .amenity-card:hover { background: #1C1C1C; }
+
+  .amenity-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    filter: sepia(1) saturate(3) hue-rotate(5deg) brightness(0.9);
+  }
+
+  .amenity-num {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+  }
+
+  .amenity-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+    color: var(--white);
+  }
+
+  .amenity-desc {
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--white-dim);
+  }
+
+  /* ─── OVERVIEW / FEATURE ─── */
+  #overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    align-items: stretch;
+  }
+  .overview-visual {
+    background: var(--black-mid);
+    position: relative;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .overview-visual-inner {
+    position: relative;
+    width: 220px; height: 320px;
+  }
+  .ov-tower {
+    position: absolute; bottom: 0;
+    background: linear-gradient(180deg, rgba(201,168,76,0.18), rgba(201,168,76,0.04));
+    border-top: 2px solid var(--gold);
+  }
+  .ov-t1 { left: 30px; width: 70px; height: 300px; border-left: 1px solid rgba(201,168,76,0.2); border-right: 1px solid rgba(201,168,76,0.1); }
+  .ov-t2 { left: 110px; width: 60px; height: 240px; border-left: 1px solid rgba(201,168,76,0.15); border-right: 1px solid rgba(201,168,76,0.1); }
+  .ov-t3 { left: 180px; width: 50px; height: 180px; border-left: 1px solid rgba(201,168,76,0.1); border-right: 1px solid rgba(201,168,76,0.08); }
+  .ov-glow {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 80px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.15), transparent 70%);
+  }
+
+  .overview-content {
+    padding: 6rem 5%;
+    background: var(--black-soft);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .feature-list { list-style: none; margin-top: 2rem; }
+  .feature-list li {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    font-size: 0.8rem;
+    color: var(--white-dim);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .feature-list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.4rem;
+    flex-shrink: 0;
+  }
+  .feature-list li strong { color: var(--white); font-weight: 500; }
+
+  /* ─── PRICING ─── */
+  #pricing { background: var(--black); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 0;
+  }
+
+  .pricing-card {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s;
+    background: var(--black-panel);
+  }
+  .pricing-card:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-6px);
+  }
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, #1A1500 0%, #141414 100%);
+  }
+  .pricing-card.featured::after {
+    content: 'MOST EXCLUSIVE';
+    position: absolute;
+    top: 1.5rem; right: -2.5rem;
+    background: var(--gold-gradient);
+    color: var(--black);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 3rem;
+    transform: rotate(45deg);
+  }
+
+  .pricing-tier {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .pricing-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+  }
+
+  .pricing-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .pricing-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+  .pricing-price span { font-size: 1rem; color: var(--white-dim); }
+
+  .pricing-note {
+    font-size: 0.65rem;
+    color: var(--white-dim);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .pricing-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+    margin-bottom: 2rem;
+  }
+
+  .pricing-features { list-style: none; }
+  .pricing-features li {
+    font-size: 0.75rem;
+    color: var(--white-dim);
+    padding: 0.5rem 0;
+    display: flex; gap: 0.8rem; align-items: center;
+  }
+  .pricing-features li::before { content: '—'; color: var(--gold); font-weight: 300; }
+
+  .pricing-cta {
+    display: block;
+    margin-top: 2.5rem;
+    text-align: center;
+    padding: 0.85rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    width: 100%;
+  }
+  .pricing-cta-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+  }
+  .pricing-cta-outline:hover { background: var(--gold-dim); color: var(--white); }
+  .pricing-cta-solid {
+    background: var(--gold-gradient);
+    color: var(--black);
+    font-weight: 600;
+  }
+  .pricing-cta-solid:hover { opacity: 0.88; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--black-soft);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    padding: 8rem 8%;
+  }
+
+  .contact-info .section-title { margin-bottom: 1.5rem; }
+
+  .contact-details { margin-top: 3rem; }
+  .contact-detail-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+  .contact-detail-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-text { font-size: 0.75rem; color: var(--white-dim); line-height: 1.8; }
+  .contact-detail-text strong { color: var(--white); display: block; font-weight: 500; margin-bottom: 0.2rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* GLASS FORM */
+  .contact-form-wrap {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    padding: 3rem;
+    position: relative;
+  }
+  .contact-form-wrap::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(245,240,232,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    padding: 0.75rem 0;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-group select option { background: var(--black-panel); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-bottom-color: var(--gold);
+  }
+  .form-group textarea { resize: none; height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--gold-gradient);
+    color: var(--black);
+    border: none;
+    padding: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 8%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.35s; }
+  .reveal-delay-4 { transition-delay: 0.5s; }
+
+  /* ─── CHAT WIDGET ─── */
+  .chat-bubble {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    width: 60px; height: 60px;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+  }
+  .chat-bubble:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 32px rgba(201,168,76,0.55);
+  }
+  .chat-bubble svg { width: 26px; height: 26px; fill: var(--black); }
+
+  .chat-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    width: 18px; height: 18px;
+    background: #E53E3E;
+    border-radius: 50%;
+    font-size: 0.55rem;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(229,62,62,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(229,62,62,0); }
+  }
+
+  /* CHAT WINDOW */
+  .chat-window {
+    position: fixed;
+    bottom: 5.5rem; right: 2rem;
+    z-index: 998;
+    width: 360px;
+    max-height: 580px;
+    background: #1C1C1C;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px 16px 4px 16px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    transform: scale(0.8) translateY(20px);
+    transform-origin: bottom right;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.3s;
+  }
+  .chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, #1A1500, #0D0D0D);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .chat-avatar {
+    width: 38px; height: 38px;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--black);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .chat-agent-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .chat-agent-status {
+    font-size: 0.62rem;
+    color: #4CAF50;
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .chat-agent-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .chat-close {
+    margin-left: auto;
+    background: none; border: none;
+    color: var(--white-dim);
+    font-size: 1.2rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.2rem;
+    transition: color 0.2s;
+  }
+  .chat-close:hover { color: var(--gold); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.2rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dim) transparent;
+  }
+
+  .chat-msg {
+    max-width: 85%;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    animation: msgIn 0.3s ease;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chat-msg.agent {
+    background: #2A2A2A;
+    color: var(--white);
+    border-radius: 12px 12px 12px 2px;
+    align-self: flex-start;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .chat-msg.user {
+    background: var(--gold-gradient);
+    color: var(--black);
+    font-weight: 500;
+    border-radius: 12px 12px 2px 12px;
+    align-self: flex-end;
+  }
+
+  .chat-typing {
+    display: none;
+    align-self: flex-start;
+    background: #2A2A2A;
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px 12px 12px 2px;
+    padding: 0.7rem 1rem;
+    gap: 4px;
+    align-items: center;
+    margin: 0 1.2rem 0.4rem;
+  }
+  .chat-typing.visible { display: flex; }
+  .typing-dot {
+    width: 6px; height: 6px;
+    background: var(--gold-dim);
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing {
+    0%, 80%, 100% { transform: scale(1); opacity: 0.5; }
+    40% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .chat-quick {
+    padding: 0.5rem 1.2rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .quick-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .quick-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+  .chat-input-row {
+    padding: 0.8rem 1rem;
+    display: flex; gap: 0.5rem; align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .chat-input {
+    flex: 1;
+    background: #2A2A2A;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 24px;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    padding: 0.55rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--gold-dim); }
+  .chat-input::placeholder { color: rgba(245,240,232,0.25); }
+
+  .chat-send {
+    width: 34px; height: 34px;
+    background: var(--gold-gradient);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+  }
+  .chat-send:hover { opacity: 0.85; }
+  .chat-send svg { width: 14px; height: 14px; fill: var(--black); }
+
+  /* ─── LISTING CARDS (dynamic from webhook) ─── */
+  .chat-listings {
+    padding: 0 1.2rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .listing-card {
+    background: #222;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    animation: msgIn 0.35s ease;
+  }
+  .listing-card-tier {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .listing-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .listing-card-detail {
+    font-size: 0.65rem;
+    color: var(--white-dim);
+    line-height: 1.6;
+    margin-bottom: 0.6rem;
+  }
+  .listing-card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+  }
+  .listing-card-cta {
+    display: block;
+    margin-top: 0.6rem;
+    text-align: center;
+    background: var(--gold-gradient);
+    color: var(--black);
+    border: none;
+    border-radius: 6px;
+    padding: 0.45rem 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+  .listing-card-cta:hover { opacity: 0.85; }
+
+  /* ─── BOOKING BUTTON (dynamic from webhook) ─── */
+  .chat-booking-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0 1.2rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+    animation: msgIn 0.35s ease;
+  }
+  .chat-booking-btn:hover { background: var(--gold); color: var(--black); }
+
+  .chat-human-btn {
+    display: block;
+    margin: 0.3rem 1.2rem 0.8rem;
+    text-align: center;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.6rem;
+    border-radius: 6px;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .chat-human-btn:hover { background: #1ebe5d; }
+  .chat-human-btn svg { width: 16px; height: 16px; fill: white; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #overview { grid-template-columns: 1fr; }
+    .overview-visual { min-height: 300px; }
+    #contact { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 6%; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 5rem 6%; }
+    .hero-stats { gap: 2rem; }
+    .chat-window { width: 320px; right: 1rem; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .chat-window { width: calc(100vw - 2rem); right: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">THE <span>OBSIDIAN</span> TOWERS</a>
+  <ul class="nav-links">
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Visit</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-towers">
+    <div class="tower tower-1">
+      <div class="tower-windows">
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+      </div>
+    </div>
+    <div class="tower tower-2">
+      <div class="tower-windows">
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+      </div>
+    </div>
+    <div class="tower tower-3">
+      <div class="tower-windows">
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2025 · Mumbai, India</p>
+    <h1 class="hero-title">
+      Where Luxury<br>Meets the <em>Sky</em>
+    </h1>
+    <p class="hero-desc">
+      The Obsidian Towers redefine what it means to live above the world. Sixty-two floors of architectural brilliance, curated for those who demand nothing but extraordinary.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Schedule a Private Tour</a>
+      <a href="#amenities" class="btn-ghost">Discover More</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-number">62</span>
+      <span class="stat-label">Floors</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">280</span>
+      <span class="stat-label">Residences</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">₹4.2Cr</span>
+      <span class="stat-label">Starting Price</span>
+    </div>
+  </div>
+
+  <div class="hero-line"></div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══ AMENITIES ═══ -->
+<section id="amenities">
+  <div class="reveal">
+    <p class="section-tag">Curated Experiences</p>
+    <h2 class="section-title">Amenities Beyond <em>Compare</em></h2>
+    <p class="section-subtitle">Every facet of The Obsidian Towers has been designed to transcend expectation — a private world of unrivalled luxury awaits.</p>
+  </div>
+
+  <div class="amenities-grid">
+    <div class="amenity-card reveal reveal-delay-1">
+      <span class="amenity-num">01</span>
+      <span class="amenity-icon">🏊</span>
+      <h3 class="amenity-title">Infinity Sky Pool</h3>
+      <p class="amenity-desc">Perched at the 55th floor, our heated infinity pool dissolves into the horizon. Open year-round with private cabanas and a poolside sommelier service.</p>
+    </div>
+    <div class="amenity-card reveal reveal-delay-2">
+      <span class="amenity-num">02</span>
+      <span class="amenity-icon">🚁</span>
+      <h3 class="amenity-title">Private Helipad</h3>
+      <p class="amenity-desc">Your time is invaluable. Our rooftop helipad grants residents seamless access to charter connections, with a dedicated aviation concierge on standby 24/7.</p>
+    </div>
+    <div class="amenity-card reveal reveal-delay-3">
+      <span class="amenity-num">03</span>
+      <span class="amenity-icon">🛎</span>
+      <h3 class="amenity-title">White-Glove Concierge</h3>
+      <p class="amenity-desc">From private chef arrangements to exclusive reservations, our concierge team handles every detail — anticipating your needs before you voice them.</p>
+    </div>
+    <div class="amenity-card reveal reveal-delay-1">
+      <span class="amenity-num">04</span>
+      <span class="amenity-icon">🏋</span>
+      <h3 class="amenity-title">Wellness Sanctum</h3>
+      <p class="amenity-desc">A 12,000 sq. ft. wellness floor with a state-of-the-art gym, Ayurvedic spa, private yoga studios, and a cryotherapy chamber.</p>
+    </div>
+    <div class="amenity-card reveal reveal-delay-2">
+      <span class="amenity-num">05</span>
+      <span class="amenity-icon">🍷</span>
+      <h3 class="amenity-title">Wine Cellar & Cigar Lounge</h3>
+      <p class="amenity-desc">A temperature-controlled private cellar housing 5,000 bottles and an adjoining lounge for curated tasting events, managed by a resident sommelier.</p>
+    </div>
+    <div class="amenity-card reveal reveal-delay-3">
+      <span class="amenity-num">06</span>
+      <span class="amenity-icon">🚗</span>
+      <h3 class="amenity-title">Supercar Valet Bay</h3>
+      <p class="amenity-desc">Bespoke climate-controlled parking bays for up to four vehicles per penthouse, with detailing and mechanical services available on demand.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══ OVERVIEW ═══ -->
+<section id="overview" style="padding: 0;">
+  <div class="overview-visual">
+    <div class="overview-visual-inner">
+      <div class="ov-tower ov-t1"></div>
+      <div class="ov-tower ov-t2"></div>
+      <div class="ov-tower ov-t3"></div>
+      <div class="ov-glow"></div>
+    </div>
+  </div>
+  <div class="overview-content">
+    <p class="section-tag">The Architecture</p>
+    <h2 class="section-title">Crafted for<br>the <em>Exceptional</em></h2>
+    <p class="section-subtitle" style="margin-bottom: 0;">Designed by Pritzker laureates and engineered with aerospace-grade materials, every residence is a masterpiece.</p>
+    <ul class="feature-list">
+      <li><strong>Floor-to-Ceiling Glass Façade</strong> — Panoramic city and sea views from every residence</li>
+      <li><strong>Smart Home Integration</strong> — AI-managed environment, security, and entertainment</li>
+      <li><strong>Italian Marble Interiors</strong> — Calacatta Gold and Statuario sourced exclusively from Carrara</li>
+      <li><strong>Private Elevator Lobbies</strong> — Each penthouse accessed via a dedicated private lift</li>
+      <li><strong>LEED Platinum Certified</strong> — Solar-integrated façade and rainwater harvesting systems</li>
+      <li><strong>24/7 Armed Security</strong> — Biometric access, CCTV, and plainclothes security detail</li>
+    </ul>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="reveal" style="margin-bottom: 4rem;">
+    <p class="section-tag">Investment Tiers</p>
+    <h2 class="section-title">Choose Your <em>Elevation</em></h2>
+    <p class="section-subtitle">A limited collection of residences, each representing an unmatched opportunity to own the sky. All prices include registration, GST, and a 10-year concierge membership.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <!-- Tier 1 -->
+    <div class="pricing-card reveal reveal-delay-1">
+      <p class="pricing-tier">Sky Residence</p>
+      <h3 class="pricing-name">Onyx Suite</h3>
+      <div class="pricing-price"><sup>₹</sup>4.2 <span>Cr</span></div>
+      <p class="pricing-note">3 BHK · 2,400 sq. ft. · Floors 15–30</p>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Panoramic city views</li>
+        <li>2 dedicated parking bays</li>
+        <li>Access to all common amenities</li>
+        <li>Smart home system included</li>
+        <li>Annual maintenance: ₹2.4L</li>
+      </ul>
+      <button class="pricing-cta pricing-cta-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+    </div>
+
+    <!-- Tier 2 FEATURED -->
+    <div class="pricing-card featured reveal reveal-delay-2">
+      <p class="pricing-tier">Signature Residence</p>
+      <h3 class="pricing-name">Obsidian Suite</h3>
+      <div class="pricing-price"><sup>₹</sup>8.9 <span>Cr</span></div>
+      <p class="pricing-note">4 BHK + Study · 4,100 sq. ft. · Floors 31–50</p>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>360° skyline & sea views</li>
+        <li>4 supercar parking bays</li>
+        <li>Private terrace garden</li>
+        <li>Priority concierge line</li>
+        <li>Wine cellar allocation (50 btls)</li>
+        <li>Annual maintenance: ₹4.2L</li>
+      </ul>
+      <button class="pricing-cta pricing-cta-solid" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Reserve Your Suite</button>
+    </div>
+
+    <!-- Tier 3 -->
+    <div class="pricing-card reveal reveal-delay-3">
+      <p class="pricing-tier">Ultra Penthouse</p>
+      <h3 class="pricing-name">The Crown</h3>
+      <div class="pricing-price"><sup>₹</sup>24 <span>Cr+</span></div>
+      <p class="pricing-note">Duplex · 8,500 sq. ft. · Floors 58–62</p>
+      <div class="pricing-divider"></div>
+      <ul class="pricing-features">
+        <li>Exclusive helipad access</li>
+        <li>Private pool & rooftop deck</li>
+        <li>Dedicated butler service</li>
+        <li>Fully bespoke interiors</li>
+        <li>Lifetime concierge membership</li>
+        <li>Private cinema & wine vault</li>
+      </ul>
+      <button class="pricing-cta pricing-cta-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Private Consultation</button>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" style="padding: 0;">
+  <div class="contact-info" style="padding: 8rem 0 8rem 8%;">
+    <p class="section-tag">Private Enquiry</p>
+    <h2 class="section-title">Begin Your<br><em>Journey</em></h2>
+    <p class="section-subtitle">Our private sales team is available exclusively for qualified buyers. Complete discretion is guaranteed.</p>
+
+    <div class="contact-details">
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Sales Gallery</strong>
+          The Obsidian Towers Preview Suite<br>
+          Bandra Kurla Complex, Mumbai — 400 051
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Private Sales Line</strong>
+          +91 92746 80198<br>
+          Mon – Sat, 10:00 AM – 7:00 PM
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">✉</div>
+        <div class="contact-detail-text">
+          <strong>Email Enquiries</strong>
+          sales@obsidiantowers.in<br>
+          Response within 2 business hours
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-wrap" style="margin: 4rem 8% 4rem 0; align-self: center;">
+    <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="first_name" placeholder="Alexander" required>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="last_name" placeholder="Sharma" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label for="interest">Residence of Interest</label>
+        <select id="interest" name="interest">
+          <option value="">— Select a Tier —</option>
+          <option value="onyx">Onyx Suite — ₹4.2 Cr</option>
+          <option value="obsidian">Obsidian Suite — ₹8.9 Cr</option>
+          <option value="crown">The Crown Penthouse — ₹24 Cr+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="I am interested in scheduling a private viewing…"></textarea>
+      </div>
+      <input type="hidden" name="_subject" value="New Enquiry — The Obsidian Towers">
+      <button type="submit" class="form-submit">Submit Private Enquiry</button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      ✦ Thank you. Our sales team will<br>be in touch within 2 hours.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">THE OBSIDIAN TOWERS</div>
+  <p class="footer-copy">© 2025 Obsidian Towers Ltd. All rights reserved. RERA Registration: P51900044XXX</p>
+</footer>
+
+<!-- ═══ CHAT WIDGET ═══ -->
+<button class="chat-bubble" id="chatBubble" aria-label="Open chat">
+  <div class="chat-badge">1</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+  </svg>
+</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">OT</div>
+    <div>
+      <div class="chat-agent-name">Obsidian Concierge AI</div>
+      <div class="chat-agent-status">Online Now</div>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg agent">
+      Welcome to <strong>The Obsidian Towers</strong>. I'm your personal concierge. How may I assist you today?
+    </div>
+  </div>
+
+  <div class="chat-typing" id="chatTyping">
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+    <div class="typing-dot"></div>
+  </div>
+
+  <div class="chat-quick" id="quickReplies">
+    <button class="quick-btn" onclick="sendQuick('What is the price?')">💰 Pricing</button>
+    <button class="quick-btn" onclick="sendQuick('Where is the location?')">📍 Location</button>
+    <button class="quick-btn" onclick="sendQuick('How do I book?')">📋 Booking</button>
+    <button class="quick-btn" onclick="sendQuick('Tell me about amenities')">✨ Amenities</button>
+  </div>
+
+  <a class="chat-human-btn" href="https://wa.me/919274680198?text=I_want_to_book_a_site_visit" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.562 4.144 1.535 5.877L0 24l6.262-1.508A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.003-1.369l-.36-.213-3.718.895.938-3.626-.234-.373A9.792 9.792 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z"/>
+    </svg>
+    Talk to Human Agent
+  </a>
+
+  <div class="chat-input-row">
+    <input class="chat-input" type="text" id="chatInput" placeholder="Ask me anything…" autocomplete="off">
+    <button class="chat-send" id="chatSend" aria-label="Send">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  /* ─── CONFIG ─── */
+  const WEBHOOK_URL = 'https://hook.us2.make.com/kr6sj8wd5ndg86kxr5i59fn4lkorarhd';
+
+  /* ─── SESSION ID (persists across page reloads) ─── */
+  const SESSION_ID = (() => {
+    try {
+      let id = sessionStorage.getItem('ot_session_id');
+      if (!id) { id = 'user_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7); sessionStorage.setItem('ot_session_id', id); }
+      return id;
+    } catch { return 'user_mobile_session'; }
+  })();
+
+  /* ─── NAV SCROLL ─── */
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ─── SCROLL REVEAL ─── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ─── FORMSPREE AJAX ─── */
+  const form = document.getElementById('contactForm');
+  const formSuccess = document.getElementById('formSuccess');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          formSuccess.style.display = 'block';
+        } else {
+          btn.textContent = 'Try Again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Try Again';
+        btn.disabled = false;
+      }
+    });
+  }
+
+  /* ═══════════════════════════════════════════════
+     CHAT LOGIC — WEBHOOK POWERED
+  ═══════════════════════════════════════════════ */
+  const chatBubble   = document.getElementById('chatBubble');
+  const chatWindow   = document.getElementById('chatWindow');
+  const chatClose    = document.getElementById('chatClose');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatTyping   = document.getElementById('chatTyping');
+  const chatInput    = document.getElementById('chatInput');
+  const chatSend     = document.getElementById('chatSend');
+  const chatBadge    = document.querySelector('.chat-badge');
+
+  /* ── Append a plain text/HTML bubble ── */
+  function appendMsg(html, role) {
+    const div = document.createElement('div');
+    div.className = `chat-msg ${role}`;
+    div.innerHTML = html;
+    chatMessages.appendChild(div);
+    scrollToBottom();
+    return div;
+  }
+
+  function scrollToBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  /* ── Show / hide typing indicator ── */
+  function setTyping(visible) {
+    chatTyping.classList.toggle('visible', visible);
+    if (visible) scrollToBottom();
+  }
+
+  /* ── Disable / enable the send controls ── */
+  function setInputLocked(locked) {
+    chatInput.disabled = locked;
+    chatSend.disabled  = locked;
+    chatInput.style.opacity = locked ? '0.5' : '1';
+  }
+
+  /* ─────────────────────────────────────────
+     renderListings — draws property cards
+     listings: Array of { tier, name, detail, price, cta_label?, cta_url? }
+  ───────────────────────────────────────── */
+  function renderListings(listings) {
+    if (!Array.isArray(listings) || listings.length === 0) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-listings';
+    listings.forEach(l => {
+      const card = document.createElement('div');
+      card.className = 'listing-card';
+      card.innerHTML = `
+        <div class="listing-card-tier">${l.tier || 'Residence'}</div>
+        <div class="listing-card-name">${l.name || ''}</div>
+        <div class="listing-card-detail">${l.detail || ''}</div>
+        <div class="listing-card-price">${l.price || ''}</div>
+      `;
+      if (l.cta_label) {
+        const btn = document.createElement('button');
+        btn.className = 'listing-card-cta';
+        btn.textContent = l.cta_label;
+        btn.addEventListener('click', () => {
+          if (l.cta_url) { window.open(l.cta_url, '_blank'); }
+          else { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); chatWindow.classList.remove('open'); }
+        });
+        card.appendChild(btn);
+      }
+      wrap.appendChild(card);
+    });
+    chatMessages.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  /* ─────────────────────────────────────────
+     renderBookingButton — shows Calendly / custom URL CTA
+     opts: { label, url }
+  ───────────────────────────────────────── */
+  function renderBookingButton(opts) {
+    if (!opts) return;
+    const href = opts.url || '#contact';
+    const label = opts.label || '📅 Schedule a Private Tour';
+    const a = document.createElement('a');
+    a.className = 'chat-booking-btn';
+    a.href = href;
+    a.target = href.startsWith('http') ? '_blank' : '_self';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = `<span>📅</span> ${label}`;
+    a.addEventListener('click', () => {
+      if (!href.startsWith('http')) {
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        chatWindow.classList.remove('open');
+      }
+    });
+    chatMessages.appendChild(a);
+    scrollToBottom();
+  }
+
+  /* ─────────────────────────────────────────
+     CORE: sendToWebhook
+     1. Shows user bubble
+     2. Locks input + shows typing
+     3. POSTs to Make.com webhook
+     4. Parses JSON: { reply, listings?, show_booking? }
+     5. Renders reply + any dynamic elements
+  ───────────────────────────────────────── */
+  async function sendToWebhook(text) {
+    if (!text.trim()) return;
+
+    /* User bubble */
+    appendMsg(text, 'user');
+    chatInput.value = '';
+    setInputLocked(true);
+    setTyping(true);
+
+    const payload = {
+      message:  text,
+      senderId: SESSION_ID,
+      channel:  'website'
+    };
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(payload)
+      });
+
+      setTyping(false);
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      /* Make.com can return plain text OR JSON */
+      const raw = await res.text();
+      let data = {};
+
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        /* Plain-text response — treat the whole body as the reply */
+        data = { reply: raw };
+      }
+
+      /* 1. Main reply bubble */
+      if (data.reply) {
+        appendMsg(data.reply, 'agent');
+      } else if (!data.listings && !data.show_booking) {
+        /* Fallback: something came back but no recognised fields */
+        appendMsg('Thank you. A member of our team will be in touch shortly.', 'agent');
+      }
+
+      /* 2. Optional listing cards */
+      if (data.listings) {
+        renderListings(data.listings);
+      }
+
+      /* 3. Optional booking CTA */
+      if (data.show_booking) {
+        renderBookingButton(
+          typeof data.show_booking === 'object'
+            ? data.show_booking          /* { label, url } */
+            : { label: 'Schedule a Private Tour' }
+        );
+      }
+
+    } catch (err) {
+      setTyping(false);
+      console.error('[Obsidian Chat] Webhook error:', err);
+      appendMsg(
+        'My apologies — I seem to be momentarily unavailable. Please use the WhatsApp button below or call our private sales line directly.',
+        'agent'
+      );
+    } finally {
+      setInputLocked(false);
+      chatInput.focus();
+    }
+  }
+
+  /* ─── Quick-reply buttons ─── */
+  function sendQuick(text) {
+    chatWindow.classList.add('open');
+    if (chatBadge) chatBadge.remove();
+    sendToWebhook(text);
+  }
+
+  /* ─── Open / close chat bubble ─── */
+  chatBubble.addEventListener('click', () => {
+    chatWindow.classList.toggle('open');
+    if (chatBadge) chatBadge.remove();
+  });
+  chatClose.addEventListener('click', () => chatWindow.classList.remove('open'));
+
+  /* ─── Send on button click or Enter key ─── */
+  chatSend.addEventListener('click', () => sendToWebhook(chatInput.value));
+  chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendToWebhook(chatInput.value);
+    }
+  });
+</script>
+</body>
+</html>
